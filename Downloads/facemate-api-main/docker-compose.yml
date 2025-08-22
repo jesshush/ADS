@@ -1,0 +1,40 @@
+services:
+  facemate-db:
+    image: postgres:16
+    container_name: ${COMPOSE_PROJECT_NAME}-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${HOST_DB_PORT}:5432"
+    volumes:
+      - ./facemate_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  facemate-api:
+    build: .
+    container_name: ${COMPOSE_PROJECT_NAME}-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${DB_HOST}:5432/${POSTGRES_DB}
+    depends_on:
+      facemate-db:
+        condition: service_healthy
+    ports:
+      - "${FASTAPI_PORT}:8000"
+    volumes:
+      - ./logs:/app/logs
+      - ./files:/app/files
+      - ./faiss:/app/faiss
+    working_dir: /app
+
+volumes:
+  facemate-db-data: {}

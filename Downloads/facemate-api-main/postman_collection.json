@@ -1,0 +1,915 @@
+{
+    "info": {
+        "name": "Face Recognition API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Health Check",
+            "item": [
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                ""
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "System Users",
+            "item": [
+                {
+                    "name": "Create System User",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"1234\",\n  \"roleId\": \"1\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/system-users",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "system-users"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"1234\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/login",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "login"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {},
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/logout",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "logout"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Applications",
+            "item": [
+                {
+                    "name": "Register Application",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Test Application\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Application by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{application_id}",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{application_id}"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "application_id",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Applications",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications?page=1&size=10",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Server API Key",
+            "item": [
+                {
+                    "name": "Generate Server API Key",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"application_id\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/server-api-keys/generate",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "server-api-keys",
+                                "generate"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Users",
+            "item": [
+                {
+                    "name": "Register User",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart/form-data"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "image",
+                                    "type": "file",
+                                    "src": ""
+                                },
+                                {
+                                    "key": "name",
+                                    "value": "Test User",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "userId",
+                                    "value": "",
+                                    "type": "text",
+                                    "disabled": true
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/register",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "register"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Users",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/users?page=1&size=10",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get User Photos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/user-photos/{user_id}?page=1&size=10",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "user-photos",
+                                "{user_id}"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Page number (default: 1)"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "10",
+                                    "description": "Number of items per page (default: 10, max: 100)"
+                                }
+                            ],
+                            "variable": [
+                                {
+                                    "key": "user_id",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete User Photo",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"userId\": 1,\n    \"userPhotoId\": \"1_1_1\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/user-photo",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "user-photo"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete User",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"userId\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/user",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "user"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Recognize",
+            "item": [
+                {
+                    "name": "Recognize Faces",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart/form-data"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "groupPhoto",
+                                    "type": "file",
+                                    "src": ""
+                                },
+                                {
+                                    "key": "groupIds",
+                                    "type": "text",
+                                    "value": "[1,2]"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/recognize",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "recognize"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Get Image",
+            "item": [
+                {
+                    "name": "Get Image",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/images/{image_path}",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "images",
+                                "{image_path}"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "image_path",
+                                    "value": "example.jpg"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Application Groups",
+            "item": [
+                {
+                    "name": "Create Application Group",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Group A\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/groups",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "groups"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Application Groups",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/groups?page=1&size=10",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "groups"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Application Group",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Updated Group A\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/groups/{{group_id}}",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "groups",
+                                "{{group_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add Users to Group",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"userIds\": [1, 2, 3]\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/groups/{{group_id}}/users",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "groups",
+                                "{{group_id}}",
+                                "users"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Users in Group",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"userIds\": [1, 4]\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/groups/{{group_id}}/users",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "groups",
+                                "{{group_id}}",
+                                "users"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Users in Group",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/groups/{{group_id}}/users?page=1&size=10",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "groups",
+                                "{{group_id}}",
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Users from Group",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ACCESS_TOKEN}}"
+                            },
+                            {
+                                "key": "x-api-key",
+                                "value": "{{SERVER_API_KEY}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"userIds\": [2, 3]\n}"
+                        },
+                        "url": {
+                            "raw": "{{PROTOCOL}}://{{BASE_URL}}:{{PORT}}/applications/{{application_id}}/groups/{{group_id}}/users",
+                            "protocol": "{{PROTOCOL}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "port": "{{PORT}}",
+                            "path": [
+                                "applications",
+                                "{{application_id}}",
+                                "groups",
+                                "{{group_id}}",
+                                "users"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
